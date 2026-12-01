@@ -1,0 +1,13 @@
+name: Exact diagnostic
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  diagnostics:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - run: cd verification && python3 -IB check-139.py > ../actual-139.txt
+      - run: diff -u receipts/diagnostic-139.txt actual-139.txt

@@ -1,0 +1,80 @@
+\documentclass[11pt,a4paper]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amsthm,amssymb}
+\usepackage[margin=1in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\urlstyle{same}
+\DeclareFontShape{OT1}{cmr}{bx}{n}{<5><6><7><8><9><10><10.95><12><14.4><17.28><20.74><24.88> cmbx10}{}
+\DeclareFontShape{OML}{cmm}{m}{it}{<5><6><7><8> cmmi8 <9> cmmi9 <10><10.95><12><14.4><17.28><20.74><24.88> cmmi10}{}
+\DeclareFontShape{OMS}{cmsy}{m}{n}{<5><6><7><8> cmsy8 <9> cmsy9 <10><10.95><12><14.4><17.28><20.74><24.88> cmsy10}{}
+\raggedbottom
+\emergencystretch=2em
+\title{Exact generating functions for Mahonian superdiagonals}
+\date{1 December 2026}
+\begin{document}
+\begin{abstract}
+Every Mahonian superdiagonal differs from the Catalan main-diagonal surrogate by a rational series. The numerator has exact degree three times the offset minus two. A partition of the omitted product factors isolates the term that fixes this degree.
+\end{abstract}
+\maketitle
+See \cite{source} for the original problem.
+
+The all-offset identity has a distinct finite-product correction. The original diagonal transform and the previously known formulas below the main diagonal supply the starting point.
+
+\section*{The theorem and its proof}
+
+\textbf{Answer:} Yes for every integer $i\ge1$. The leading coefficient of $P_i$ is $(-1)^i$ for $i\ge2$, and the denominator $(1-x)^i$ is minimal.
+
+\textbf{Exact source:} Claesson, Frankl\'{i}n and Steingr\'{i}msson, \emph{Permutations with few inversions}, Electronic Journal of Combinatorics 30(4), P4.7 (2023), \S{}5, Conjecture 15, printed and PDF p. 17: ``For any $i\ge1$, there is a polynomial $P_i(x)\in\mathbb Z[x]$ of degree $3i-2$ such that $S_{-i}(x)x^i=S_0(x)C(x)^{-i}+P_i(x)/(1-x)^i$.'' \href{https://www.combinatorics.org/ojs/index.php/eljc/article/download/v30i4p7/pdf/\#page=17}{Version of record} \ensuremath{\cdot} \href{https://doi.org/10.37236/12075}{DOI}.
+
+\subsection*{1. Formal diagonal extraction}
+
+Let $I_n(k)$ count permutations of length $n$ with $k$ inversions and $S_j(x)=\sum_{n\ge0}I_n(n-j)x^n$. Set $F_n(q)=\prod_{j=1}^n(1-q^j)$, $F(q)=\prod_{j\ge1}(1-q^j)$, and $t=xC(x)$, where $C(x)$ is the Catalan series. Thus $t(1-t)=x$ and $1-t=C(x)^{-1}$. Inserting the largest letter establishes $\sum_k I_n(k)q^k=F_n(q)/(1-q)^n$, also for $n=0$.
+
+For any $A(q)\in\mathbb Z[[q]]$ set $D[A]=\sum_{m\ge0}x^m[q^m] A(q)(1-q)^{-m}$. Then
+\[
+D[A]=\frac{1-t}{1-2t}A(t).
+\]
+Indeed, $[q^m] A(q)(1-q)^{-m}$ is the formal residue of $A(q)(q(1-q))^{-m}\,dq/q$. Make the substitution $y=q(1-q)$, whose linear coefficient is 1. Then $q=t(y)$ and $dq/q=(1-t(y))/(1-2t(y))\,dy/y$. This gives the asserted coefficient of $x^m$. For $A=F$, since $F_n-F=O(q^{n+1})$, we get $D[F]=S_0(x)$. The infinite-product surrogate for the shifted $i$-th superdiagonal is therefore
+\[
+D[F(1-q)^i]=S_0(x)C(x)^{-i}.
+\]
+
+\subsection*{2. Finite product correction and exact degree}
+
+Put $B_i(x)=\sum_{0\le m<i}x^m[q^m]F(q)(1-q)^{i-m}$. These are precisely the surrogate terms missing from the actual shifted superdiagonal, which starts with $m=n+i\ge i$.
+
+For $n\ge0$, the coefficient difference between the actual term and the surrogate at $m=n+i$ is
+\[
+[q^{n+i}] F(q)(1-q)^{-n}
+\left(\prod_{j\ge n+1}(1-q^j)^{-1}-1\right).
+\]
+The product before subtraction counts partitions with parts at least $n+1$. The one-part terms are $q^{n+1}/(1-q)$; their contribution is
+\[
+a_i(n)=[q^{i-1}]F(q)(1-q)^{-n-1}.
+\]
+This is an integer-valued polynomial in $n$ of degree exactly $i-1$ and leading coefficient $1/(i-1)!$. This follows by expanding it as $\sum_{j=0}^{i-1}[q^j]F(q)\binom{n+i-1-j}{i-1-j}$, whose top term uses $[q^0]F=1$.
+
+Let $E_i(x)$ be the sum of $x^{n+i}$ times the coefficient contribution from partitions with at least two parts. Such a partition has size at least $2(n+1)$, so $n\le i-2$. For $i\ge2$, the top candidate exponent is $n+i=2i-2$ at $n=i-2$. The only partition of this minimum size is $(i-1,i-1)$, and $F(q)(1-q)^{-n}$ has constant term 1. Hence $E_i$ has degree exactly $2i-2$ and is monic. For $i=1$ it vanishes.
+
+Combining the contributions gives
+\[
+x^i S_{-i}-S_0 C^{-i}
+=-B_i(x)+x^i\sum_{n\ge0}a_i(n)x^n+E_i(x).
+\]
+For a polynomial sequence of degree $i-1$, multiplication by $(1-x)^i$ kills every coefficient at index at least $i$, by finite differences. The resulting polynomial is integral since all $a_i(n)$ are integers. Thus $P_i$, obtained by multiplying the displayed formula by $(1-x)^i$, is integral. The first two terms give degree at most $2i-1$. For $i\ge2$ the last term has degree $3i-2>2i-1$ with coefficient $(-1)^i$, proving the exact degree. For $i=1$, $B_1=1$ and $a_1(n)=1$; hence $P_1=-1+2x$. Finally the coefficient sequence of the difference is eventually $a_i(m-i)$, a polynomial of degree $i-1$ with nonzero leading coefficient. This proves that the pole at $x=1$ has order exactly $i$.
+
+\subsection*{3. Scope and prior-work check}
+
+November 30, 2026: the journal's \S{}5 and the \href{https://akc.is/papers/042-Perms-with-few-inversions.pdf}{author-hosted copy} retain Conjecture 15. The journal proves the main diagonal and nonnegative subdiagonals, for which coefficient extraction can discard the tail product. It supplies experimental superdiagonal polynomials, not the superdiagonal proof. Targeted searches on the title, authors, Mahonian superdiagonals, Conjecture 15, and the Catalan correction located no separate proof. The diagonal substitution is standard; the added step is keeping the missing product factors and separating the single-part correction from the finite tail of partitions with at least two parts. It is the latter tail, not the standard diagonal transform, that forces the exact numerator degree. No priority or peer-review certification is claimed.
+
+The replay independently checks the identity by generating Mahonian rows via largest-letter insertion and forming the surrogate coefficients directly from $F(q)(1-q)^{i-m}$, then comparing the resulting numerator against the formula above. The proof covers all $i$, independently of finite replay.
+
+
+\section*{Verification and disclosure}
+The Lean file supplies supporting checks for the contribution and cutoff indices for the first possible multiple-part correction.
+Finite replays illustrate particular instances. The arguments above establish the general statements.
+The manuscript and its evidence have undergone internal AI-assisted review.
+\bibliographystyle{amsplain}
+\nocite{*}
+\bibliography{references}
+\end{document}
